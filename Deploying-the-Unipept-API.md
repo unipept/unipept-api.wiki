@@ -34,7 +34,7 @@ screen -r suffix-array
 
 **Start the API service (from the root of the unipept-api repository)**
 ```sh
-./target/release/unipept-api -i <index_location> -d <database-address> -p <port>
+sudo ./target/release/unipept-api -i <index_location> -d <database-address> -p <port>
 ```
 where:
 - index_location: The location of all index files (**default**: `/mnt/data/uniprot-{version}/suffix-array`)
