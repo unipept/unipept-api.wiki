@@ -1,26 +1,24 @@
-
-# API Documentation: `/mpa/pept2data`
-
-## Endpoint: `/mpa/pept2data`
-
-### Description:
+**Description**
 This endpoint processes a list of peptides, providing functional annotations (FA), taxonomic lineage information, and other relevant data for each peptide.
 
-### Method: `POST`
+**Endpoint URL**  
+`/mpa/pept2data`  
 
-### Request Body:
+**Request Method**  
+`POST`  
 
-#### Parameters:
-| Parameter        | Type               | Description                                                                                 | Default Value      |
-|------------------|--------------------|---------------------------------------------------------------------------------------------|--------------------|
-| `peptides`       | `array of strings`  | List of peptide sequences to analyze.                                                        | N/A                |
-| `equate_il`      | `boolean`           | Whether to treat isoleucine and leucine as identical.                                          | `true`             |
-| `tryptic`        | `boolean`           | Whether to use tryptic peptides (i.e., peptides that are tryptic or semi-tryptic).             | `true`             |
-| `cutoff`         | `integer`           | Amount of proteins that should be analysed for the aggregation of functional annotations and computation of LCA. Setting this to a higher value will significantly degrade performance of the API. If more associations than cutoff are encountered, `lca` will always be reported as `root`.                      | `10000`               |
-| `report_taxa`    | `boolean`           | Whether to report taxa information.                                                          | `false`            |
-| `filter`         | `object`            | Optional filters for the results. Can be `taxa`, `proteomes`, or `proteins`.                 | N/A                |
+**Request Parameters**
+| Parameter        | Type               | Description                                                                                 | Default Value      | Optional |
+|------------------|--------------------|---------------------------------------------------------------------------------------------|--------------------|----------|
+| `peptides`       | `array of strings`  | List of peptide sequences to analyze.                                                        | N/A                | No       |
+| `equate_il`      | `boolean`           | Whether to treat isoleucine and leucine as identical.                                          | `true`             | Yes      |
+| `tryptic`        | `boolean`           | Whether to use tryptic peptides (i.e., peptides that are tryptic or semi-tryptic).             | `true`             | Yes      |
+| `cutoff`         | `integer`           | Amount of proteins that should be analysed for the aggregation of functional annotations and computation of LCA. Setting this to a higher value will significantly degrade performance of the API. If more associations than cutoff are encountered, `lca` will always be reported as `root`. | `10000`             | Yes      |
+| `report_taxa`    | `boolean`           | Whether to report taxa information.                                                          | `false`            | Yes      |
+| `filter`         | `object`            | Optional filters for the results. Can be `taxa`, `proteomes`, or `proteins`.                 | N/A                | Yes      |
 
-#### Filter Options:
+
+**Filter Options**
 
 | Filter Type | Description                                                                                 | Example Value                     |
 |-------------|---------------------------------------------------------------------------------------------|-----------------------------------|
@@ -28,11 +26,10 @@ This endpoint processes a list of peptides, providing functional annotations (FA
 | `proteomes` | Filter by proteome identifiers (set of strings). Must be a list of UniProt reference proteome IDs. | `{"UP000000625", "UP000000589"}` |
 | `proteins`  | Filter by protein identifiers (set of strings). Must be a list of UniProt Accession IDs.    | `{"A0A0C5B5G6","A0JNW5"}`         |
 
-### Response Body:
+**Response**  
+The response is a JSON array where each element contains the following fields: 
 
-#### Reported Properties:
-
-| Property          | Description                                                                                     | Example Value                                   |
+| Field          | Description                                                                                     | Example Value                                   |
 |--------------|-------------------------------------------------------------------------------------------------|-------------------------------------------------|
 | `sequence`   | The peptide sequence provided in the input list.                                                | `"AKLADSVVYLSEGLPALQLGQEFLR"`                 |
 | `lca`        | The Lowest Common Ancestor (LCA) taxon ID for the filtered proteins associated with the peptide. | `1678`                                          |
@@ -41,7 +38,9 @@ This endpoint processes a list of peptides, providing functional annotations (FA
 | `taxa`       | A list of taxon IDs associated with the filtered proteins, if `report_taxa` is true.              | `[2, 10090, 224308]`                           |
 
 
-### Example Request:
+## Example
+
+**Request**
 
 ```json
 {
@@ -50,7 +49,7 @@ This endpoint processes a list of peptides, providing functional annotations (FA
 }
 ```
 
-### Example Response:
+**Response** 
 
 ```json
 [
@@ -185,14 +184,3 @@ This endpoint processes a list of peptides, providing functional annotations (FA
   }
 ]
 ```
-
-### Optional Parameters:
-- `equate_il`: Treats isoleucine and leucine as identical. Default is `true`.
-- `tryptic`: Specifies whether to consider tryptic peptides. Default is `true`.
-- `cutoff`: The score cutoff for results. Default is `10000`.
-- `report_taxa`: Whether to include taxa information in the response. An extra key `taxa` will be added to the output object for each peptide sequence containing all NCBI taxon IDs associated to this peptide sequence. Default is `false`.
-- `filter`: Can include `taxa`, `proteomes`, or `proteins` filters.
-
-### Notes:
-- The `peptides` field should contain a list of peptide sequences for analysis.
-- The response includes `Functional Aggregation (FA)` counts and data, LCA (Lowest Common Ancestor) and lineage information, along with other peptide characteristics.
