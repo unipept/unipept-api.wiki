@@ -8,18 +8,19 @@ This endpoint retrieves descriptive information for a list of InterPro entries. 
 `POST`  
 
 **Request Parameters**  
-| Parameter  | Type     | Required | Description                 | Example Value                      |
-|------------|----------|----------|-----------------------------|------------------------------------|
-| interpros  | `array`  | Yes      | List of InterPro entry identifiers | `["IPR005843", "IPR013578"]` |
+
+| Parameter | Type    | Required | Description                        | Example Value                |
+|-----------|---------|----------|------------------------------------|------------------------------|
+| interpros | `array` | Yes      | List of InterPro entry identifiers | `["IPR005843", "IPR013578"]` |
 
 **Response**  
 The response is a JSON array where each element contains the following fields:
 
-| Field     | Type   | Description                                             |
-|-----------|--------|---------------------------------------------------------|
-| code      | string | The InterPro entry identifier                           |
-| name      | string | The descriptive name of the InterPro entry              |
-| category  | string | The category of the InterPro entry (e.g., Domain, Family, Motif, etc.) |
+| Field    | Type   | Description                                                            |
+|----------|--------|------------------------------------------------------------------------|
+| code     | string | The InterPro entry identifier                                          |
+| name     | string | The descriptive name of the InterPro entry                             |
+| category | string | The category of the InterPro entry (e.g., Domain, Family, Motif, etc.) |
 
 Possible values for the `category` field include:
 - **Domain**

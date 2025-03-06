@@ -7,18 +7,19 @@ This endpoint retrieves descriptive information for a list of Enzyme Commission 
 **Request Method**  
 `POST`  
 
-**Request Parameters**  
-| Parameter  | Type     | Required | Description                   | Example Value           |
-|------------|----------|----------|--------------------------------|------------------------|
-| ecnumbers  | `array`  | Yes      | List of EC numbers            | `["1.1.1.1", "3.6.1.5"]` |
+**Request Parameters**
+
+| Parameter | Type    | Required | Description        | Example Value            |
+|-----------|---------|----------|--------------------|--------------------------|
+| ecnumbers | `array` | Yes      | List of EC numbers | `["1.1.1.1", "3.6.1.5"]` |
 
 **Response**  
 The response is a JSON array where each element contains the following fields:  
 
 | Field | Type   | Description              |
-|-------|-------|--------------------------|
+|-------|--------|--------------------------|
 | code  | string | The EC number identifier |
-| name  | string | The enzyme name         |
+| name  | string | The enzyme name          |
 
 Example Response:  
 ```json

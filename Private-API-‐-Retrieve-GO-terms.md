@@ -8,17 +8,18 @@ This endpoint retrieves descriptive information for a list of Gene Ontology (GO)
 `POST`  
 
 **Request Parameters**  
-| Parameter | Type      | Required | Description                 | Example Value        |
-|-----------|----------|----------|----------------------------|---------------------|
-| goterms   | `array`  | Yes      | List of GO term identifiers | `["GO:0015297", "GO:0016780"]` |
+
+| Parameter | Type    | Required | Description                 | Example Value                  |
+|-----------|---------|----------|-----------------------------|--------------------------------|
+| goterms   | `array` | Yes      | List of GO term identifiers | `["GO:0015297", "GO:0016780"]` |
 
 **Response**  
 The response is a JSON array where each element contains the following fields:  
 
-| Field     | Type   | Description                                |
-|-----------|-------|---------------------------------------------|
-| code      | string | The GO term identifier                     |
-| name      | string | The descriptive name of the GO term        |
+| Field     | Type   | Description                                                                            |
+|-----------|--------|----------------------------------------------------------------------------------------|
+| code      | string | The GO term identifier                                                                 |
+| name      | string | The descriptive name of the GO term                                                    |
 | namespace | string | The GO namespace (`molecular function`, `biological process`, or `cellular component`) |
 
 Example Response:  
