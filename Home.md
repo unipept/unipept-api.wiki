@@ -10,5 +10,6 @@ Each API endpoint has its own dedicated page, accessible from the list below. Th
 # Available endpoints
 Below is a list of all private API endpoints. Click on an endpoint name to navigate to its detailed documentation page.
 
-* `/private_api/goterms`
-* `/private_api/ecnumbers`
+* [`/private_api/goterms`](../Private-API-‐-Retrieve-GO-terms)
+* [`/private_api/ecnumbers`](../Private-API-‐-Retrieve-EC-numbers)
+* [`/private_api/interpros`](../Private-API-‐-Retrieve-InterPro-entries)
