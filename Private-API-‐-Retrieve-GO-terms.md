@@ -35,8 +35,12 @@ Example Response:
     "namespace": "biological process"
   }
 ]
+```
 
-**Example request**
+## Example
+
+**Request:**
+
 ```bash
 curl -X POST https://unipept.ugent.be/private_api/goterms \
 -H "Content-Type: application/json" \
@@ -45,7 +49,8 @@ curl -X POST https://unipept.ugent.be/private_api/goterms \
 }'
 ```
 
-**Example response**
+**Response**
+
 ```json
 [
   {
