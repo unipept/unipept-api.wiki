@@ -1,4 +1,3 @@
-## `/private_api/goterms`
 **Description**  
 This endpoint retrieves descriptive information for a list of Gene Ontology (GO) terms. Each GO term is mapped to its name and namespace, which describe the biological process, molecular function, or cellular component associated with the term.  
 
