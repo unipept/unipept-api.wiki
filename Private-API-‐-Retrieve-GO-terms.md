@@ -35,3 +35,33 @@ Example Response:
     "namespace": "biological process"
   }
 ]
+
+**Example request**
+```bash
+curl -X POST https://unipept.ugent.be/private_api/goterms \
+-H "Content-Type: application/json" \
+-d '{
+  "goterms": ["GO:0015297", "GO:0016780", "GO:0015942"]
+}'
+```
+
+**Example response**
+```json
+[
+  {
+    "code": "GO:0015297",
+    "name": "antiporter activity",
+    "namespace": "molecular function"
+  },
+  {
+    "code": "GO:0016780",
+    "name": "phosphotransferase activity, for other substituted phosphate groups",
+    "namespace": "molecular function"
+  },
+  {
+    "code": "GO:0015942",
+    "name": "formate metabolic process",
+    "namespace": "biological process"
+  }
+]
+```
