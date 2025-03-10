@@ -8,11 +8,6 @@
 git clone https://github.com/unipept/unipept-api
 ```
 
-**Switch to the *rust-implementation* branch**
-```sh
-git switch rust-implementation
-```
-
 **Enter the repository and build the project**
 ```sh
 cd unipept-api

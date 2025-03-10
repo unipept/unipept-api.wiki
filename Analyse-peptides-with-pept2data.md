@@ -1,4 +1,4 @@
-**Description**
+**Description**  
 This endpoint processes a list of peptides, providing functional annotations (FA), taxonomic lineage information, and other relevant data for each peptide.
 
 **Endpoint URL**  
@@ -8,13 +8,14 @@ This endpoint processes a list of peptides, providing functional annotations (FA
 `POST`  
 
 **Request Parameters**
+
 | Parameter     | Type               | Required | Description                                                                                                                                                                                                                                                                                   | Example Value |
 |---------------|--------------------|----------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------|
 | `peptides`    | `array of strings` | No       | List of peptide sequences to analyze.                                                                                                                                                                                                                                                         | N/A           |
 | `equate_il`   | `boolean`          | Yes      | Whether to treat isoleucine and leucine as identical.                                                                                                                                                                                                                                         | `true`        |
 | `tryptic`     | `boolean`          | Yes      | Whether to use tryptic peptides (i.e., peptides that are tryptic or semi-tryptic).                                                                                                                                                                                                            | `true`        |
 | `cutoff`      | `integer`          | Yes      | Amount of proteins that should be analysed for the aggregation of functional annotations and computation of LCA. Setting this to a higher value will significantly degrade performance of the API. If more associations than cutoff are encountered, `lca` will always be reported as `root`. | `10000`       |
-| `report_taxa` | `boolean`          | Yes      | Whether to report taxa information.                                                                                                                                                                                                                                                           | `false`       |
+| `report_taxa` | `boolean`          | Yes      | Whether to report taxa information. If true, a new array (with the key `taxa`) will be added to the output JSON object.                                                                                                                                                                       | `false`       |
 | `filter`      | `object`           | Yes      | Optional filters for the results. Can be `taxa`, `proteomes`, or `proteins`.                                                                                                                                                                                                                  | N/A           |
 
 
