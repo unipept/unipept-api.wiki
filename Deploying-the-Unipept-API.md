@@ -42,7 +42,7 @@ mariadb -uroot -punipept < unipept-database/schemas_suffix_array/structure_no_in
 
 **Fill the database**
 ```sh
-lz4cat "/mnt/data/${uniprot_version}/tables/uniprot_entries.tsv.lz4" | mariadb  --local-infile=1 --uroot -punipept $db -e "LOAD DATA LOCAL INFILE '/dev/stdin' INTO TABLE uniprot_entries;SHOW WARNINGS" 2>&1
+lz4cat "/mnt/data/${uniprot_version}/tables/uniprot_entries.tsv.lz4" | mariadb  --local-infile=1 -uroot -punipept unipept -e "LOAD DATA LOCAL INFILE '/dev/stdin' INTO TABLE uniprot_entries;SHOW WARNINGS" 2>&1
 ```
 
 **Build the indexes for the database**
