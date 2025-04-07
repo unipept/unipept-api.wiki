@@ -47,7 +47,7 @@ lz4cat "/mnt/data/uniprot-${uniprot_version}/tables/uniprot_entries.tsv.lz4" | m
 
 **Build the indexes for the database**
 ```sh
-mariadb -uroot -punipept < unipept-database/schemas_suffix_array/structure_index_only.sql
+mariadb -uroot -punipept unipept < unipept-database/schemas_suffix_array/structure_index_only.sql
 ```
 
 # Deploying the Unipept API
