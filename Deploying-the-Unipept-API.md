@@ -66,7 +66,7 @@ screen -r suffix-array
 **Start the API service (from the root of the unipept-api repository)**
 ```sh
 sudo ./target/release/unipept-api -i "/mnt/data/${uniprot_version}/suffix-array" -d "mysql://root:unipept@127.0.0.1:3306/unipept -p 80
-``
+```
 
 where:
 - `-i`: index location = directory holding all index files
