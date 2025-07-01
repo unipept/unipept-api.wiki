@@ -51,7 +51,7 @@ mkdir -p /var/log/unipept-api
 
 **Start the API service (from the root of the unipept-api repository)**
 ```sh
-sudo ./target/release/unipept-api -i "/mnt/data/uniprot-${uniprot_version}/suffix-array" -d "localhost:9200" -p 80 > /var/log/unipept-api/api.log 2> /var/log/unipept-api/api_error.log
+sudo ./target/release/unipept-api -i "/mnt/data/uniprot-${uniprot_version}/suffix-array" -d "localhost:9200" -p 80 >> /var/log/unipept-api/api.log 2>> /var/log/unipept-api/api_error.log
 ```
 
 where:
