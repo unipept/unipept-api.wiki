@@ -28,25 +28,8 @@ Most information required by the Unipept API is loaded in-memory.
 Protein-related information (such as protein's name, database type, etc), however, is too large to fit entirely in-memory.
 That's why this is stored in a separate OpenSearch database that's queried by the Unipept API executable.
 
-Follow these guides ([1](https://github.com/unipept/unipept-database/wiki/Setup-and-configure-OpenSearch) and [2]()) on the wiki of the `unipept-database` repository for more information on how to set up the proteins database.
+Follow these guides ([\[1\]](https://github.com/unipept/unipept-database/wiki/Setup-and-configure-OpenSearch) and [\[2\]](https://github.com/unipept/unipept-database/wiki/Build-and-import-proteins-into-OpenSearch)) on the wiki of the `unipept-database` repository for more information on how to set up the proteins database.
 Make sure that all of these proteins are imported into a running OpenSearch instance, that's accessible for the Unipept API (we use the default port 9200 in the next parts of this guide).
-
-**Clone the unipept-database repository**
-```sh
-cd ~
-git clone https://github.com/unipept/unipept-database.git
-```
-
-> [!WARNING]
-> Executing this command will delete any active Unipept database that is still present.
-> Proceed only if you are sure you want to update / recreate the protein database.
-
-**Setup OpenSearch**
-The Unipept API still requires a database backend to keep track of some protein metadata.
-Currently, Unipept relies on OpenSearch (an open-source version of ElasticSearch) to do so.
-This means that OpenSearch needs to be installed on the server, and should be accessible locally (we're using the default port 9200 here).
-Please note that port 9200 does not need to be accessible from the outside, only local access on this server is required.
-See [this guide](#) for an example on how to setup OpenSearch for the first time.
 
 # Deploying the Unipept API
 
