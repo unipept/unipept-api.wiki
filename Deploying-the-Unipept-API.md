@@ -1,60 +1,108 @@
-> [!IMPORTANT]  
-> The API requires some files and a running database to function. Instructions on how to construct these files, and how to start the database can found in the [Building the suffix array](https://github.com/unipept/unipept-index/wiki/Building-the-suffix-array) section of the [unipept-index](https://github.com/unipept/unipept-index) repository. Make sure to follow all the listed steps before proceeding. The API will not be able to start when there are files missing.
+# Updating the Unipept API
 
-**Install Rust and Cargo**
-Follow the instructions [here](https://doc.rust-lang.org/cargo/getting-started/installation.html) to install Rust and Cargo.
+This guide walks through the full process of updating the `unipept-api` service on a production server, from pulling the latest source code to restarting the running service.
 
-**Export the current database version**
-```sh
-export uniprot_version="2025-01"
-```
+---
 
-# Compiling the Unipept API executable
+## Prerequisites
 
-**Clone the [unipept-api](https://github.com/unipept/unipept-api) repository**
-```sh
-cd ~
-git clone https://github.com/unipept/unipept-api.git
-```
+- Make sure the Rust toolchain is installed (`rustup`, stable channel)
+- Make sure `git` is installed
+- Make sure the new index data is already available at its mount path (e.g. `/mnt/data/uniprot-2025-04` or `/mnt/ssd/uniprot-2025-04`). If this data is not yet present, you can follow the steps at [Building the suffix array](https://github.com/unipept/unipept-index/wiki/Building-the-suffix-array) section of the [unipept-index](https://github.com/unipept/unipept-index) repository. Make sure to follow all the listed steps before proceeding. The API will not be able to start when there are files missing..
+- Make sure the `unipept-api` repository is installed. Use `git clone https://github.com/unipept/unipept-api.git` if this is not yet the case
 
-**Enter the repository and build the project**
-```sh
-cd unipept-api
+## Updating the service
+
+1. Get the latest source code by using `git pull` or by selecting the correct branch (`git checkout <branch>` or `git switch <branch>`) in the `unipept-api` repository.
+
+2. Build the source code. This will create a compiled binary at `target/release/unipept-api`
+
+```bash
 cargo build --release
 ```
 
-# Creating the proteins database
-Most information required by the Unipept API is loaded in-memory.
-Protein-related information (such as protein's name, database type, etc), however, is too large to fit entirely in-memory.
-That's why this is stored in a separate OpenSearch database that's queried by the Unipept API executable.
+3. Stop the running service
 
-Follow these guides ([\[1\]](https://github.com/unipept/unipept-database/wiki/Setup-and-configure-OpenSearch) and [\[2\]](https://github.com/unipept/unipept-database/wiki/Build-and-import-proteins-into-OpenSearch)) on the wiki of the `unipept-database` repository for more information on how to set up the proteins database.
-Make sure that all of these proteins are imported into a running OpenSearch instance, that's accessible for the Unipept API (we use the default port 9200 in the next parts of this guide).
-
-# Deploying the Unipept API
-
-**Resuming the suffix array screen session**
-> [!NOTE]  
-> It is possible that the server has no `suffix-array` screen running yet. In that case you can execute the following command to start a new session.
-> ```sh
-> screen -S suffix-array
-> ````
-
-```sh
-screen -r suffix-array
+```bash
+sudo systemctl stop unipept-api
 ```
 
-**Create a directory to keep track of the API logs**
-```sh
-mkdir -p /var/log/unipept-api
+4. Copy the new binary to the correct location `/usr/local/bin`
+
+```bash
+sudo cp target/release/unipept-api /usr/local/bin/unipept-api
 ```
 
-**Start the API service (from the root of the unipept-api repository)**
-```sh
-sudo ./target/release/unipept-api -i "/mnt/data/uniprot-${uniprot_version}/suffix-array" -d "localhost:9200" -p 80 >> /var/log/unipept-api/api.log 2>> /var/log/unipept-api/api_error.log
+5. Update the systemd service file with the correct command and options
+
+First open the service file for editing:
+
+```bash
+sudo nano /etc/systemd/system/unipept-api.service
 ```
 
-where:
-- `-i`: index location = directory holding all index files
-- `-d`: database address = address of the running OpenSearch instance (using the default port 9200 here).
-- `-p`: port = port to serve the API on (**default**: 4000 for development, 80 for public)
+Then update the configuration file where necessary: 
+
+```ini
+[Unit]
+Description=Unipept API Server
+After=network.target opensearch.service
+
+[Service]
+ExecStart=/usr/local/bin/unipept-api \
+  -i /mnt/ssd/uniprot-2025-04/suffix-array \
+  -d http://localhost:9200 \
+  -port 80 \
+  --mmap
+Restart=on-failure
+LimitNOFILE=65536
+StandardOutput=append:/var/log/unipept-api/api.log
+StandardError=append:/var/log/unipept-api/api_error.log
+
+[Install]
+WantedBy=multi-user.target
+```
+
+**Flag reference for the ExecStart command:**
+
+| Flag | Description |
+|------|-------------|
+| `-i <path>` | Path to the Unipept index data directory — **update this when switching to a new index** |
+| `-d <url>` | OpenSearch server address (default port: 9200) |
+| `-port <port>` | Port the API listens on |
+| `-mmap` | (Optional) Enable memory-mapped file access for the index |
+
+**Option reference for the configuration:**
+
+| Option | Description |
+|--------|-------------|
+| `Restart=on-failure` | Whenever the API crashes, it will automatically restart |
+| `LimitNOFILE=N` | This indicates the maximum amount of allowed file descriptors. The default is 1024, but we like this higher for stability and because of longer requests |
+| `StandardOutput` | Specifies where to write the logs |
+| `StandardError` | Specifies where to write the error logs |
+
+6. Reload and restart the service
+
+```bash
+sudo systemctl daemon-reload
+sudo systemctl enable --now unipept-api
+```
+
+Run `sudo systemctl status unipept-api` to verify the service started correctly.
+
+## Basic operations to monitor the API service
+
+| Action | Command |
+|--------|---------|
+| Start | `sudo systemctl start unipept-api` |
+| Stop | `sudo systemctl stop unipept-api` |
+| Restart | `sudo systemctl restart unipept-api` |
+| Status | `sudo systemctl status unipept-api` |
+| Check logs | `tail /var/log/unipept-api/api.log` |
+| Check error logs | `tail /var/log/unipept-api/api_error.log` |
+
+## Troubleshooting
+
+- **Service fails to start** — inspect the logs with `journalctl -u unipept-api -n 50` to find the specific error.
+- **Index not found** — verify the `-i` path in the service file matches the actual directory; run `ls /mnt/data/` or `ls /mnt/ssd/` to see available index versions.
+- **Port already in use** — check which process holds the port with `sudo ss -tlnp | grep :80`.
