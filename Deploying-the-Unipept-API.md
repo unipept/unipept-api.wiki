@@ -52,7 +52,7 @@ After=network.target opensearch.service
 ExecStart=/usr/local/bin/unipept-api \
   -i /mnt/ssd/uniprot-2025-04/suffix-array \
   -d http://localhost:9200 \
-  -port 80 \
+  --port 80 \
   --mmap
 Restart=on-failure
 LimitNOFILE=65536
