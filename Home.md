@@ -15,6 +15,7 @@ Below is a list of all private API endpoints. Click on an endpoint name to navig
 * [`/private_api/goterms`](Private-API-‐-Retrieve-GO-terms)
 * [`/private_api/ecnumbers`](Private-API-‐-Retrieve-EC-numbers)
 * [`/private_api/interpros`](Private-API-‐-Retrieve-InterPro-entries)
+* [`/private_api/taxa2rank`](Private-API-‐-Map-taxa-to-rank)
 * [`/mpa/pept2data`](Analyse-peptides-with-pept2data)
 
 # Deploying and setting up Unipept API
