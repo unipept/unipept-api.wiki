@@ -20,9 +20,10 @@ Below is a list of all private API endpoints. Click on an endpoint name to navig
 
 # Deploying and setting up Unipept API
 
-Below is a list of links to comprehensive guides that walk you through the process of installing and deploying the
-Unipept API on a server. These resources provide step-by-step instructions, ensuring a smooth setup and configuration
-tailored to your specific environment and requirements.
+How a release reaches the servers, written as run sheets to follow step by step.
 
-* [Deploying Unipept API](Deploying-the-Unipept-API)
-
+* [Deploying the Unipept API](Deploying-the-Unipept-API) — cut a release, roll out to the fleet,
+  deploy one server by hand, roll back, switch to a new index
+* [Setting up an API server](Setting-up-an-API-server) — once per host, before its first deploy
+* [Setting up the load balancer](Setting-up-the-load-balancer) — once, on the HAProxy host
+* [When a deploy goes wrong](When-a-deploy-goes-wrong) — symptom, cause, what to do
