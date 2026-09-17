@@ -25,5 +25,7 @@ How a release reaches the servers, written as run sheets to follow step by step.
 * [Deploying the Unipept API](Deploying-the-Unipept-API) — cut a release, roll out to the fleet,
   deploy one server by hand, roll back, switch to a new index
 * [Setting up an API server](Setting-up-an-API-server) — once per host, before its first deploy
+* [Migrating a server to the new deploy](Migrating-a-server-to-the-new-deploy) — a host that is
+  already serving, moved off the old setup
 * [Setting up the load balancer](Setting-up-the-load-balancer) — once, on the HAProxy host
 * [When a deploy goes wrong](When-a-deploy-goes-wrong) — symptom, cause, what to do

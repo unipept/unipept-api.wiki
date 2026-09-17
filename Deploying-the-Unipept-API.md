@@ -4,6 +4,7 @@ The run sheet for putting a release on the servers. Every procedure below is mea
 top to bottom, including the checks: each one exists because something once went wrong without it.
 
 * First time on a host? [Setting up an API server](Setting-up-an-API-server)
+* Moving a serving host off the old setup? [Migrating a server to the new deploy](Migrating-a-server-to-the-new-deploy)
 * First time on the load balancer? [Setting up the load balancer](Setting-up-the-load-balancer)
 * Something failed? [When a deploy goes wrong](When-a-deploy-goes-wrong)
 

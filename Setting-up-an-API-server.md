@@ -3,6 +3,11 @@
 Run once per host, before its first deploy. This is the only step that needs root: afterwards the
 `unipept` user owns everything a deploy touches and restarts its own unit.
 
+On a host that is **already serving traffic** on the old setup, follow
+[Migrating a server to the new deploy](Migrating-a-server-to-the-new-deploy) instead. The steps
+are these, in a different order, because the installer takes the host out of service the moment
+it runs.
+
 For the deploy itself, see [Deploying the Unipept API](Deploying-the-Unipept-API).
 
 ## Before you start
